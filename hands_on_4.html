@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+    <div id="app">
+        <h1>Number Search</h1>       
+        <div>
+            <input type="number" id="guestInput">
+            <button onclick="checkNumber()">
+                Check Number
+            </button>
+        </div>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let data = [
+            452, 27, 109, 388, 15, 297, 410, 56, 183, 491, 301, 68, 245, 377, 12, 480, 99, 
+            204, 333, 461, 75, 219, 350, 81, 444, 170, 395, 22, 473, 155, 312, 40, 428, 
+            196, 366, 3, 405, 131, 288, 499, 50, 260, 37, 450, 111, 235, 488, 16, 309, 437
+        ];
+        
+        let resultBox = document.getElementById('output');
+
+        function checkNumber() {
+            let inputElement = document.getElementById('guestInput');
+            let num = parseInt(inputElement.value); 
+
+            if (num == null || isNaN(num)) {
+                resultBox.textContent = "Enter number only";
+                return;
+            }
+            guest_num(num);
+        }
+
+        function guest_num(num) { 
+            for (let i = 0; i < data.length; i++) {
+                if (data[i] == num) {
+                    resultBox.textContent = "Found!!";
+                    return; 
+                }
+            }
+            resultBox.textContent = "None";
+        }
+    </script>
+</body>
+</html>
